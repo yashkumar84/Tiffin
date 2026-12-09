@@ -20,7 +20,7 @@ function resolveFromAddress(fromName?: string): string {
 export async function sendEmail(
   input: SendEmailInput,
 ): Promise<{ sent: boolean; id?: string }> {
-  if (!env.RESEND_API_KEY) {
+  if (!env.RESEND_API_KEY || env.NODE_ENV === "test") {
     if (env.NODE_ENV !== "test") {
       console.info(
         `[Mailer dev fallback] To: ${input.to} | Subject: ${input.subject}\n${input.html}`,

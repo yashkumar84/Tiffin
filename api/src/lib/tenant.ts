@@ -22,12 +22,16 @@ export function extractSubdomainSlug(
 
   const normalized = hostname.toLowerCase();
   const root = rootDomain.toLowerCase();
-  if (normalized === root || normalized === `www.${root}`) {
+  if (
+    normalized === root ||
+    normalized === `www.${root}` ||
+    normalized === `api.${root}`
+  ) {
     return null;
   }
   if (normalized.endsWith(`.${root}`)) {
     const sub = normalized.slice(0, -(root.length + 1));
-    if (sub && sub !== "www" && /^[a-z0-9-]+$/.test(sub)) {
+    if (sub && sub !== "www" && sub !== "api" && /^[a-z0-9-]+$/.test(sub)) {
       return sub;
     }
   }
