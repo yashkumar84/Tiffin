@@ -68,6 +68,7 @@ export const iamService = {
       tenantSlug: input.tenantSlug,
       ownerName: input.ownerName,
       ownerEmail: normalizedEmail,
+      tempPassword: input.password,
     });
     await sendEmail({
       to: normalizedEmail,

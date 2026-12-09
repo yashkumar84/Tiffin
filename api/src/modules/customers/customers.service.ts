@@ -54,6 +54,7 @@ export const customersService = {
       tenantSlug,
       customerName: input.name,
       customerEmail: normalizedEmail,
+      tempPassword: input.password,
     });
 
     await sendEmail({

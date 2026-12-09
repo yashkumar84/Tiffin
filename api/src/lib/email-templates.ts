@@ -72,6 +72,7 @@ export function buildTenantWelcomeEmail(input: {
   tenantSlug: string;
   ownerName: string;
   ownerEmail: string;
+  tempPassword?: string;
 }): { subject: string; html: string } {
   const portalUrl = buildTenantPortalUrl(input.tenantSlug);
   const loginUrl = `${portalUrl}/login`;
@@ -79,6 +80,9 @@ export function buildTenantWelcomeEmail(input: {
   const owner = escapeHtml(input.ownerName);
   const email = escapeHtml(input.ownerEmail);
   const slug = escapeHtml(input.tenantSlug);
+  const passwordRow = input.tempPassword
+    ? `<div><strong>Temporary Password:</strong> <code style="background:#FFEDD5;color:#9A3412;padding:2px 6px;border-radius:4px;">${escapeHtml(input.tempPassword)}</code></div>`
+    : "";
 
   return {
     subject: `Welcome to ${input.kitchenName} — Your kitchen portal is live`,
@@ -97,6 +101,7 @@ export function buildTenantWelcomeEmail(input: {
               <div><strong>Kitchen Name:</strong> ${kitchen}</div>
               <div><strong>Kitchen Code:</strong> <code style="background:#FFEDD5;color:#9A3412;padding:2px 6px;border-radius:4px;">${slug}</code></div>
               <div><strong>Owner Email:</strong> ${email}</div>
+              ${passwordRow}
               <div><strong>Portal URL:</strong> <a href="${escapeHtml(loginUrl)}" style="color:#EA580C;">${escapeHtml(portalUrl)}</a></div>
             </td>
           </tr>
@@ -113,12 +118,16 @@ export function buildCustomerWelcomeEmail(input: {
   tenantSlug: string;
   customerName: string;
   customerEmail: string;
+  tempPassword?: string;
 }): { subject: string; html: string } {
   const portalUrl = buildTenantPortalUrl(input.tenantSlug);
   const loginUrl = `${portalUrl}/login`;
   const kitchen = escapeHtml(input.kitchenName);
   const name = escapeHtml(input.customerName);
   const email = escapeHtml(input.customerEmail);
+  const passwordRow = input.tempPassword
+    ? `<div><strong>Password:</strong> <code style="background:#FFEDD5;color:#9A3412;padding:2px 6px;border-radius:4px;">${escapeHtml(input.tempPassword)}</code></div>`
+    : "";
 
   return {
     subject: `Welcome to ${input.kitchenName} — Your meal account is ready`,
@@ -136,6 +145,7 @@ export function buildCustomerWelcomeEmail(input: {
             <td style="padding:14px 16px;font-size:13px;line-height:1.7;color:#44403C;">
               <div><strong>Kitchen:</strong> ${kitchen}</div>
               <div><strong>Sign-in Email:</strong> ${email}</div>
+              ${passwordRow}
               <div><strong>Portal:</strong> <a href="${escapeHtml(loginUrl)}" style="color:#EA580C;">${escapeHtml(portalUrl)}</a></div>
             </td>
           </tr>
