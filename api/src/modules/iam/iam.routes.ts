@@ -272,6 +272,18 @@ iamRoutes.post(
   },
 );
 
+iamRoutes.post(
+  "/admin/tenants/:id/send-credentials",
+  requireAuth,
+  requirePermission(PERMISSIONS.TENANT_MANAGE),
+  zValidator("param", tenantIdParamSchema),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    const data = await iamService.sendTenantCredentials(id);
+    return c.json({ success: true, data });
+  },
+);
+
 iamRoutes.patch(
   "/admin/tenants/:id/status",
   requireAuth,
@@ -328,6 +340,18 @@ iamRoutes.post(
     const body = c.req.valid("json");
     const data = await iamService.registerTenant(body);
     return c.json({ success: true, data }, 201);
+  },
+);
+
+iamRoutes.post(
+  "/admin/tenants/:id/send-credentials",
+  requireAuth,
+  requirePermission(PERMISSIONS.TENANT_MANAGE),
+  zValidator("param", tenantIdParamSchema),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    const data = await iamService.sendTenantCredentials(id);
+    return c.json({ success: true, data });
   },
 );
 
@@ -410,6 +434,18 @@ iamRoutes.post(
   },
 );
 
+iamRoutes.post(
+  "/admin/tenants/:id/send-credentials",
+  requireAuth,
+  requirePermission(PERMISSIONS.TENANT_MANAGE),
+  zValidator("param", tenantIdParamSchema),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    const data = await iamService.sendTenantCredentials(id);
+    return c.json({ success: true, data });
+  },
+);
+
 iamRoutes.patch(
   "/admin/tenants/:id/status",
   requireAuth,
@@ -470,6 +506,18 @@ iamRoutes.post(
     const body = c.req.valid("json");
     const data = await iamService.registerTenant(body);
     return c.json({ success: true, data }, 201);
+  },
+);
+
+iamRoutes.post(
+  "/admin/tenants/:id/send-credentials",
+  requireAuth,
+  requirePermission(PERMISSIONS.TENANT_MANAGE),
+  zValidator("param", tenantIdParamSchema),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    const data = await iamService.sendTenantCredentials(id);
+    return c.json({ success: true, data });
   },
 );
 

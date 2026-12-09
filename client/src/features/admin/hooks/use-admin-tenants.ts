@@ -67,3 +67,21 @@ export function useToggleTenantStatus() {
     onError: (err: Error) => toast.error(err.message),
   });
 }
+
+export function useSendTenantCredentials() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiRequest<{ email: string; tempPassword: string; sent: boolean }>(
+        `/iam/admin/tenants/${id}/send-credentials`,
+        { method: "POST" },
+      ),
+    onSuccess: (res) => {
+      if (res.sent) {
+        toast.success(`Credentials emailed to ${res.email} (Password: ${res.tempPassword})`);
+      } else {
+        toast.success(`New password generated for ${res.email}: ${res.tempPassword}`);
+      }
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+}

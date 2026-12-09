@@ -14,6 +14,7 @@ import { type RegisterKitchenValues, registerKitchenSchema } from "@/features/ia
 import {
   useAdminReports,
   useCreateAdminTenant,
+  useSendTenantCredentials,
   useToggleTenantStatus,
 } from "../hooks/use-admin-tenants";
 import { useAdminEnquiries } from "../hooks/use-admin-enquiries";
@@ -25,6 +26,7 @@ export function SuperAdminView() {
   const { data: enquiries = [], isLoading: enquiriesLoading } = useAdminEnquiries();
   const createTenant = useCreateAdminTenant();
   const toggleStatus = useToggleTenantStatus();
+  const sendCredentials = useSendTenantCredentials();
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"kitchens" | "enquiries">("kitchens");
 
@@ -149,7 +151,7 @@ export function SuperAdminView() {
                       {t.isActive ? "ACTIVE" : "SUSPENDED"}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 flex flex-wrap gap-2">
                     <Button
                       size="sm"
                       variant="secondary"
@@ -157,6 +159,14 @@ export function SuperAdminView() {
                       onClick={() => toggleStatus.mutate({ id: t.id, isActive: !t.isActive })}
                     >
                       {t.isActive ? "Suspend" : "Activate"}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={sendCredentials.isPending}
+                      onClick={() => sendCredentials.mutate(t.id)}
+                    >
+                      Send Credentials
                     </Button>
                   </td>
                 </tr>

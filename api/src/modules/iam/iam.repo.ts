@@ -360,6 +360,21 @@ export const iamRepo = {
       .returning();
   },
 
+  findTenantOwner(tenantId: string) {
+    return db
+      .select({
+        userId: users.id,
+        ownerName: users.name,
+        email: users.email,
+        kitchenName: tenants.name,
+        tenantSlug: tenants.slug,
+      })
+      .from(users)
+      .innerJoin(tenants, eq(users.tenantId, tenants.id))
+      .where(and(eq(users.tenantId, tenantId), eq(users.role, "PROVIDER")))
+      .limit(1);
+  },
+
   async getPlatformReports(monthStart: string) {
     const [allTenants, custCounts, orderStats, dueStats] = await Promise.all([
       db.select().from(tenants).orderBy(desc(tenants.createdAt)),

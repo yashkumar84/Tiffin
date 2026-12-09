@@ -476,6 +476,40 @@ export const iamService = {
     return updated;
   },
 
+  async sendTenantCredentials(tenantId: string) {
+    const [owner] = await iamRepo.findTenantOwner(tenantId);
+    if (!owner) {
+      throw new AppError(404, "Tenant owner account not found");
+    }
+
+    const tempPassword = `Tiffin@${randomBytes(4).toString("hex")}`;
+    const passwordHash = await Bun.password.hash(tempPassword);
+    await iamRepo.updatePassword(tenantId, owner.userId, passwordHash);
+
+    const mail = buildTenantWelcomeEmail({
+      kitchenName: owner.kitchenName,
+      tenantSlug: owner.tenantSlug,
+      ownerName: owner.ownerName,
+      ownerEmail: owner.email,
+      tempPassword,
+    });
+
+    let sent = false;
+    try {
+      const res = await sendEmail({
+        to: owner.email,
+        fromName: owner.kitchenName,
+        subject: mail.subject,
+        html: mail.html,
+      });
+      sent = res.sent;
+    } catch (err) {
+      console.error("Send tenant credentials email failed:", err);
+    }
+
+    return { email: owner.email, tempPassword, sent };
+  },
+
   getPlatformReports() {
     const today = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Kolkata",
