@@ -1,0 +1,22 @@
+{
+	email {$ACME_EMAIL:yashtyagi395@gmail.com}
+}
+
+api.{$ROOT_DOMAIN:ambranelabs.in} {
+	encode zstd gzip
+	reverse_proxy api:4000
+}
+
+{$ROOT_DOMAIN:ambranelabs.in} {
+	encode zstd gzip
+	reverse_proxy client:3000
+}
+
+*.{$ROOT_DOMAIN:ambranelabs.in} {
+	tls {
+		dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	}
+	encode zstd gzip
+	reverse_proxy client:3000
+}
+
