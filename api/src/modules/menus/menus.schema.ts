@@ -15,7 +15,6 @@ export const createMenuSchema = z
       .url("Valid image URL is required")
       .nullable()
       .optional(),
-    imageUrl: z.string().url("Valid image URL is required").nullable().optional(),
   })
   .superRefine((val, ctx) => {
     if (!val.special && val.options.length < 2) {
@@ -41,7 +40,6 @@ export const updateMenuSchema = z
       .url("Valid image URL is required")
       .nullable()
       .optional(),
-    imageUrl: z.string().url("Valid image URL is required").nullable().optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field is required to update",

@@ -1,5 +1,8 @@
 {
 	email {$ACME_EMAIL:yashtyagi395@gmail.com}
+	on_demand_tls {
+		ask http://api:4000/iam/verify-domain
+	}
 }
 
 api.{$ROOT_DOMAIN:ambranelabs.in} {
@@ -12,11 +15,10 @@ api.{$ROOT_DOMAIN:ambranelabs.in} {
 	reverse_proxy client:3000
 }
 
-*.{$ROOT_DOMAIN:ambranelabs.in} {
+https:// {
 	tls {
-		dns cloudflare {$CLOUDFLARE_API_TOKEN}
+		on_demand
 	}
 	encode zstd gzip
 	reverse_proxy client:3000
 }
-

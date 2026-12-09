@@ -58,6 +58,24 @@ iamRoutes.get("/tenant-info", async (c) => {
   return c.json({ success: true, data });
 });
 
+iamRoutes.get("/verify-domain", async (c) => {
+  const domain = (c.req.query("domain") ?? "").toLowerCase().trim();
+  const root = env.ROOT_DOMAIN.toLowerCase();
+  if (!domain) return c.text("missing domain", 400);
+  if (domain === root || domain === `api.${root}`) {
+    return c.text("ok", 200);
+  }
+  if (!domain.endsWith(`.${root}`)) {
+    return c.text("forbidden", 403);
+  }
+  const slug = domain.slice(0, -(root.length + 1));
+  if (!slug || slug.includes(".")) {
+    return c.text("forbidden", 403);
+  }
+  await iamService.getTenantInfoBySlug(slug);
+  return c.text("ok", 200);
+});
+
 iamRoutes.post(
   "/tenants/register",
   zValidator("json", registerTenantSchema),
